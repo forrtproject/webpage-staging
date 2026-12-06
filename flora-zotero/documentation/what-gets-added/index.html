@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What lands in your library — Replication Checker for Zotero</title>
+  <meta name="description" content="The collections, tags and notes a check creates, and how to ban a replication you do not want back.">
+  <meta name="theme-color" content="#853953">
+  <link rel="canonical" href="https://forrt.org/flora-zotero/documentation/what-gets-added/">
+
+  <!-- Open Graph / LinkedIn / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Replication Checker for Zotero">
+  <meta property="og:title" content="What lands in your library">
+  <meta property="og:description" content="The collections, tags and notes a check creates, and how to ban a replication you do not want back.">
+  <meta property="og:url" content="https://forrt.org/flora-zotero/documentation/what-gets-added/">
+  <meta property="og:image" content="https://forrt.org/flora-zotero/assets/replication-checker-social.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Replication Checker for Zotero by FORRT">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <!-- Twitter / X card (square image, so the small "summary" card) -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="What lands in your library">
+  <meta name="twitter:description" content="The collections, tags and notes a check creates, and how to ban a replication you do not want back.">
+  <meta name="twitter:image" content="https://forrt.org/flora-zotero/assets/replication-checker-social.png">
+  <meta name="twitter:image:alt" content="Replication Checker for Zotero by FORRT">
+
+  <link rel="icon" type="image/png" href="/flora-zotero/assets/favicon.png">
+
+  <!-- Same two faces as the FLoRA Replication Atlas: Domine for display,
+       Source Sans 3 for body. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
+
+  <link rel="stylesheet" href="/flora-zotero/assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- ═══ Top bar: the Atlas bar, with this site's nav in place of its search ═══ -->
+  <div class="topbar-wrapper">
+    <nav class="topbar">
+      <div class="topbar-left">
+        <a class="topbar-brand" href="/flora-zotero/">
+          <div class="topbar-icon">
+            <img src="/flora-zotero/logo/forrt-mark.svg" alt="FORRT" width="20" height="20">
+          </div>
+          <div class="topbar-name">
+            <strong>FLoRA</strong>
+            <span>Replication Checker for Zotero</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        
+        <a class="topbar-link"
+           href="/flora-zotero/">Home</a>
+        
+        <a class="topbar-link active"
+           href="/flora-zotero/documentation/">Documentation</a>
+        
+        <a class="topbar-link" href="https://forrt.org/flora-replication-atlas/" target="_blank" rel="noopener">Replication Atlas</a>
+        <a class="topbar-link" href="https://github.com/forrtproject/flora-zotero/issues" target="_blank" rel="noopener">Report an issue</a>
+        <a class="topbar-cta" href="https://github.com/forrtproject/flora-zotero/releases/latest" target="_blank" rel="noopener">Download</a>
+      </div>
+
+      <button class="topbar-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <div class="topbar-mobile-menu" id="mobile-menu">
+      
+      <a class="topbar-mobile-link" href="/flora-zotero/">Home</a>
+      
+      <a class="topbar-mobile-link" href="/flora-zotero/documentation/">Documentation</a>
+      
+      <a class="topbar-mobile-link" href="https://forrt.org/flora-replication-atlas/" target="_blank" rel="noopener">Replication Atlas</a>
+      <a class="topbar-mobile-link" href="https://github.com/forrtproject/flora-zotero/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a class="topbar-mobile-cta" href="https://github.com/forrtproject/flora-zotero/releases/latest" target="_blank" rel="noopener">Download</a>
+    </div>
+  </div>
+
+  <!-- ═══ Content ═══
+       The home page ships its own landing sections, so it takes the `.landing`
+       grid wrapper; every other page is prose and takes the Atlas `.ssg`
+       document column, with a title block and a where-to-next row around it so
+       a page assembled from a repo file still reads as a page of this site. -->
+  
+  <main id="content" class="ssg ssg--docs">
+    <!-- ═══ Docs sidebar ═══
+         The documentation is many short pages rather than one long one, so it
+         carries a persistent map of itself. Both this and the page split come
+         from docs/_data/docs_nav.yml, so the nav cannot list a page that does
+         not exist. -->
+    
+    <nav class="docs-nav" aria-label="Documentation">
+      <details class="disclosure docs-nav-box" data-collapse-below="1024">
+        <summary class="disclosure-label">All documentation</summary>
+        <div class="docs-nav-links">
+          <a class="docs-nav-home" href="/flora-zotero/documentation/">Overview</a>
+          
+          <div class="docs-nav-group">
+            <div class="docs-nav-group-title">Getting started</div>
+            
+            <a class="docs-nav-link"
+               href="/flora-zotero/documentation/installation/">Installation</a>
+            
+          </div>
+          
+          <div class="docs-nav-group">
+            <div class="docs-nav-group-title">Using the plugin</div>
+            
+            <a class="docs-nav-link"
+               href="/flora-zotero/documentation/running-a-check/">Running a check</a>
+            
+            <a class="docs-nav-link active"
+               href="/flora-zotero/documentation/what-gets-added/">What lands in your library</a>
+            
+            <a class="docs-nav-link"
+               href="/flora-zotero/documentation/preferences/">Settings</a>
+            
+          </div>
+          
+          <div class="docs-nav-group">
+            <div class="docs-nav-group-title">Understanding results</div>
+            
+            <a class="docs-nav-link"
+               href="/flora-zotero/documentation/outcomes/">Reading an outcome</a>
+            
+            <a class="docs-nav-link"
+               href="/flora-zotero/documentation/how-matching-works/">How matching works</a>
+            
+          </div>
+          
+          <div class="docs-nav-group">
+            <div class="docs-nav-group-title">Reference</div>
+            
+            <a class="docs-nav-link"
+               href="/flora-zotero/documentation/languages/">Languages</a>
+            
+            <a class="docs-nav-link"
+               href="/flora-zotero/documentation/citation/">Citing the plugin</a>
+            
+          </div>
+          
+        </div>
+      </details>
+    </nav>
+    
+
+    <header class="ssg-head">
+      <h1>What lands in your library</h1>
+      <p class="ssg-lede">The collections, tags and notes a check creates, and how to ban a replication you do not want back.</p>
+    </header>
+
+    <div class="ssg-body">
+      <article class="ssg-article">
+        <h2 id="collection-layout">Collection layout</h2>
+
+<p>Everything the plugin adds sits inside one collection, so it does not clutter the top level of your library:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>FLoRA
+├── FLoRA Replications
+├── FLoRA Reproductions
+├── FLoRA Originals linked to Replications
+├── FLoRA Originals linked to Reproductions
+├── {LibraryName} [Read-Only]        (one per read-only group library)
+└── {LibraryName} [Group-Library]    (one per group library you copied from)
+</code></pre></div></div>
+
+<p>You can rename the <code class="language-plaintext highlighter-rouge">FLoRA</code> collection and the four collections inside it, in the plugin’s settings or directly in Zotero; the plugin keeps your names. Leave the <code class="language-plaintext highlighter-rouge">[Read-Only]</code> and <code class="language-plaintext highlighter-rouge">[Group-Library]</code> collections’ names as they are: the plugin finds them by name. Libraries organised by earlier versions are reorganised automatically the first time the new version starts. Collections and their items are moved, not recreated.</p>
+
+<h2 id="what-gets-added-to-your-items">What gets added to your items</h2>
+
+<p>Tags on papers in your library that FLoRA lists:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tag</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Has Been Replicated</code></td>
+      <td>FLoRA lists at least one replication of this paper</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Replication: Successful</code>, <code class="language-plaintext highlighter-rouge">Replication: Failure</code>, <code class="language-plaintext highlighter-rouge">Replication: Mixed</code></td>
+      <td>The outcome of a replication. A paper with several replications can carry more than one.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Has Been Reproduced</code></td>
+      <td>FLoRA lists at least one reproduction of this paper</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Reproduction: Computationally Successful, Robust</code> (and five similar tags)</td>
+      <td>The outcome of a reproduction, one tag for each of the six outcomes</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Tags on the replications and reproductions the plugin adds:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tag</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Is Replication</code>, <code class="language-plaintext highlighter-rouge">Is Reproduction</code></td>
+      <td>The item is a replication or reproduction listed in FLoRA</td>
+    </tr>
+    <tr>
+      <td>Outcome tag</td>
+      <td>The outcome, as on the original</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Replication: Multiple Originals</code>, <code class="language-plaintext highlighter-rouge">Reproduction: Multiple Originals</code></td>
+      <td>The study replicates or reproduces more than one original. It gets this tag instead of an outcome tag, and an “Original Articles” note listing each original with its DOI and outcome.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Added by Replication Checker</code></td>
+      <td>The plugin created this item. Items you already had are filed in a <code class="language-plaintext highlighter-rouge">FLoRA</code> collection without this tag.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">In FLoRA</code></td>
+      <td>FLoRA lists this item: a replication you added yourself, or an original added with <strong>Add Original</strong></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Original present in Read-Only Library</code></td>
+      <td>Copied from a read-only group library (copies from a group library you can edit do not get this tag)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Tags appear in your Zotero language. Items tagged by earlier versions, for example <code class="language-plaintext highlighter-rouge">Has Replication</code>, are still recognised.</p>
+
+<p>Each paper with replications also gets a child note listing them, with title, authors, year, journal, DOI and outcome. Reproductions get a separate note. Originals and their replications or reproductions are linked as related items.</p>
+
+<p>The plugin writes these notes and adds newly found replications to them on later checks. Keep your own comments in a separate note.</p>
+
+<p>When a replication is in your library but its original is not, right-click the replication and choose <strong>Add Original</strong> to add it.</p>
+
+<h2 id="ban-a-replication-or-reproduction">Ban a replication or reproduction</h2>
+
+<p>To stop a replication or reproduction from being added again on later checks, right-click it (it carries the tag <code class="language-plaintext highlighter-rouge">Is Replication</code> or <code class="language-plaintext highlighter-rouge">Is Reproduction</code>) and choose <strong>Ban Replication</strong>. The same command bans reproductions. After you confirm, the item is moved to the trash and added to your banned list.</p>
+
+<p>The note on the original paper still lists every replication, including banned ones. The ban only stops the item from being added to your library again.</p>
+
+<p>The banned list is stored in Zotero’s settings on your computer. You can view it, remove entries or clear it in the plugin’s settings.</p>
+
+
+        <!-- The documentation overview lists what the section contains, the
+             way a docs index should, rather than repeating any of it. -->
+        
+
+        <nav class="ssg-related" aria-label="Other pages on this site">
+          <div class="ssg-related-label">Keep reading</div>
+          <div class="ssg-related-links">
+            <a href="/flora-zotero/">Home</a><a href="/flora-zotero/documentation/">Documentation</a><a href="/flora-zotero/contributing/">Contributing</a><a href="/flora-zotero/release-guide/">Release Guide</a>
+            <a href="https://github.com/forrtproject/flora-zotero/blob/main/README.md">Edit this page</a>
+            <a href="https://github.com/forrtproject/flora-zotero/issues">Report an issue</a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+  
+
+  <!-- ═══ Footer bar ═══ -->
+  <footer class="footer-bar">
+    <span>FORRT &middot; Framework for Open and Reproducible Research Training</span>
+    <div>
+      <a href="/flora-zotero/documentation/">Documentation</a><a href="/flora-zotero/contributing/">Contributing</a><a href="/flora-zotero/release-guide/">Release Guide</a>
+      <a href="https://forrt.org/replication-hub/flora/" target="_blank" rel="noopener">FLoRA</a>
+      <a href="https://forrt.org/flora-replication-atlas/" target="_blank" rel="noopener">Replication Atlas</a>
+      <a href="https://github.com/forrtproject/flora-zotero" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:flora@forrt.org">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector(".topbar-hamburger");
+      var menu = document.getElementById("mobile-menu");
+      if (!toggle || !menu) return;
+      toggle.addEventListener("click", function () {
+        var open = menu.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    })();
+
+    // Side panels (docs nav, contents rail) are plain lists where they have a
+    // column to sit in, and collapse to a disclosure below that width. Driven
+    // here rather than in CSS: a closed <details> hides its content with
+    // content-visibility, which no display rule can override.
+    (function () {
+      var panels = document.querySelectorAll(".disclosure[data-collapse-below]");
+      Array.prototype.forEach.call(panels, function (box) {
+        var query = window.matchMedia(
+          "(max-width: " + (parseInt(box.dataset.collapseBelow, 10) - 1) + "px)"
+        );
+        var sync = function () {
+          box.open = !query.matches;
+        };
+        sync();
+        if (query.addEventListener) query.addEventListener("change", sync);
+      });
+    })();
+
+    (function () {
+      var article = document.querySelector(".ssg-article");
+      if (!article) return;
+      article.querySelectorAll("h2[id], h3[id]").forEach(function (h) {
+        var anchor = document.createElement("a");
+        anchor.href = "#" + h.id;
+        anchor.className = "heading-anchor";
+        anchor.setAttribute("aria-label", "Link to this section");
+        anchor.textContent = "#";
+        h.appendChild(anchor);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Release Guide — Replication Checker for Zotero</title>
+  <meta name="description" content="For maintainers: how builds are produced, and how to tag and publish a new version of the plugin.">
+  <meta name="theme-color" content="#853953">
+  <link rel="canonical" href="https://forrt.org/flora-zotero/release-guide/">
+
+  <!-- Open Graph / LinkedIn / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Replication Checker for Zotero">
+  <meta property="og:title" content="Release Guide">
+  <meta property="og:description" content="For maintainers: how builds are produced, and how to tag and publish a new version of the plugin.">
+  <meta property="og:url" content="https://forrt.org/flora-zotero/release-guide/">
+  <meta property="og:image" content="https://forrt.org/flora-zotero/assets/replication-checker-social.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Replication Checker for Zotero by FORRT">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <!-- Twitter / X card (square image, so the small "summary" card) -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Release Guide">
+  <meta name="twitter:description" content="For maintainers: how builds are produced, and how to tag and publish a new version of the plugin.">
+  <meta name="twitter:image" content="https://forrt.org/flora-zotero/assets/replication-checker-social.png">
+  <meta name="twitter:image:alt" content="Replication Checker for Zotero by FORRT">
+
+  <link rel="icon" type="image/png" href="/flora-zotero/assets/favicon.png">
+
+  <!-- Same two faces as the FLoRA Replication Atlas: Domine for display,
+       Source Sans 3 for body. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
+
+  <link rel="stylesheet" href="/flora-zotero/assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- ═══ Top bar: the Atlas bar, with this site's nav in place of its search ═══ -->
+  <div class="topbar-wrapper">
+    <nav class="topbar">
+      <div class="topbar-left">
+        <a class="topbar-brand" href="/flora-zotero/">
+          <div class="topbar-icon">
+            <img src="/flora-zotero/logo/forrt-mark.svg" alt="FORRT" width="20" height="20">
+          </div>
+          <div class="topbar-name">
+            <strong>FLoRA</strong>
+            <span>Replication Checker for Zotero</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        
+        <a class="topbar-link"
+           href="/flora-zotero/">Home</a>
+        
+        <a class="topbar-link"
+           href="/flora-zotero/documentation/">Documentation</a>
+        
+        <a class="topbar-link" href="https://forrt.org/flora-replication-atlas/" target="_blank" rel="noopener">Replication Atlas</a>
+        <a class="topbar-link" href="https://github.com/forrtproject/flora-zotero/issues" target="_blank" rel="noopener">Report an issue</a>
+        <a class="topbar-cta" href="https://github.com/forrtproject/flora-zotero/releases/latest" target="_blank" rel="noopener">Download</a>
+      </div>
+
+      <button class="topbar-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <div class="topbar-mobile-menu" id="mobile-menu">
+      
+      <a class="topbar-mobile-link" href="/flora-zotero/">Home</a>
+      
+      <a class="topbar-mobile-link" href="/flora-zotero/documentation/">Documentation</a>
+      
+      <a class="topbar-mobile-link" href="https://forrt.org/flora-replication-atlas/" target="_blank" rel="noopener">Replication Atlas</a>
+      <a class="topbar-mobile-link" href="https://github.com/forrtproject/flora-zotero/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a class="topbar-mobile-cta" href="https://github.com/forrtproject/flora-zotero/releases/latest" target="_blank" rel="noopener">Download</a>
+    </div>
+  </div>
+
+  <!-- ═══ Content ═══
+       The home page ships its own landing sections, so it takes the `.landing`
+       grid wrapper; every other page is prose and takes the Atlas `.ssg`
+       document column, with a title block and a where-to-next row around it so
+       a page assembled from a repo file still reads as a page of this site. -->
+  
+  <main id="content" class="ssg">
+    <!-- ═══ Docs sidebar ═══
+         The documentation is many short pages rather than one long one, so it
+         carries a persistent map of itself. Both this and the page split come
+         from docs/_data/docs_nav.yml, so the nav cannot list a page that does
+         not exist. -->
+    
+
+    <header class="ssg-head">
+      <h1>Release Guide</h1>
+      <p class="ssg-lede">For maintainers: how builds are produced, and how to tag and publish a new version of the plugin.</p>
+    </header>
+
+    <div class="ssg-body">
+      <article class="ssg-article">
+        <p>This guide explains how to create builds and releases for the Zotero Replication Checker plugin.</p>
+
+<h2 id="automatic-builds-for-testing">Automatic Builds (For Testing)</h2>
+
+<p><strong>When:</strong> On every push to any branch</p>
+
+<p><strong>What happens:</strong></p>
+<ol>
+  <li>Code is compiled with TypeScript</li>
+  <li>Plugin is bundled with <code class="language-plaintext highlighter-rouge">npm run build</code></li>
+  <li>XPI file is created and uploaded as a GitHub artifact</li>
+  <li>Artifact is available for 30 days</li>
+</ol>
+
+<p><strong>How to download:</strong></p>
+<ol>
+  <li>Go to the Actions tab</li>
+  <li>Click on the build workflow run</li>
+  <li>Scroll to “Artifacts” section</li>
+  <li>Download <code class="language-plaintext highlighter-rouge">zotero-replication-checker-build-[SHA]</code></li>
+</ol>
+
+<p><strong>Use case:</strong> Testing builds before creating official releases</p>
+
+<hr />
+
+<h2 id="creating-releases">Creating Releases</h2>
+
+<h3 id="method-1-git-tag-recommended">Method 1: Git Tag (Recommended)</h3>
+
+<p><strong>Step-by-step:</strong></p>
+
+<ol>
+  <li><strong>Update version in package.json</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Edit package.json and update version</span>
+<span class="c"># Example: "version": "0.3.0" → "version": "0.4.0"</span>
+</code></pre></div>    </div>
+  </li>
+  <li><strong>Commit the version change</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git add package.json
+git commit <span class="nt">-m</span> <span class="s2">"Bump version to v0.4.0"</span>
+</code></pre></div>    </div>
+  </li>
+  <li><strong>Create and push a git tag</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git tag v0.4.0
+git push origin v0.4.0
+</code></pre></div>    </div>
+  </li>
+  <li><strong>GitHub Actions will automatically:</strong>
+    <ul>
+      <li>Build the plugin with <code class="language-plaintext highlighter-rouge">npm run build</code></li>
+      <li>Read version from <code class="language-plaintext highlighter-rouge">package.json</code></li>
+      <li>Create XPI file named <code class="language-plaintext highlighter-rouge">zotero-replication-checker-v0.4.0.xpi</code></li>
+      <li>Generate <code class="language-plaintext highlighter-rouge">update.json</code> for auto-updates</li>
+      <li>Create GitHub release with both files</li>
+      <li>Generate release notes from commits</li>
+    </ul>
+  </li>
+</ol>
+
+<p><strong>Result:</strong> Release appears at <code class="language-plaintext highlighter-rouge">https://github.com/forrtproject/flora-zotero/releases</code></p>
+
+<hr />
+
+<h3 id="method-2-manual-trigger-github-ui">Method 2: Manual Trigger (GitHub UI)</h3>
+
+<p><strong>Step-by-step:</strong></p>
+
+<ol>
+  <li>Go to <strong>Actions</strong> tab on GitHub</li>
+  <li>Click <strong>Create Release</strong> workflow</li>
+  <li>Click <strong>Run workflow</strong> button</li>
+  <li>Enter version (e.g., <code class="language-plaintext highlighter-rouge">v0.4.0</code>)</li>
+  <li>Click <strong>Run workflow</strong></li>
+</ol>
+
+<p><strong>Note:</strong> This method uses the version you specify, NOT package.json version</p>
+
+<hr />
+
+<h2 id="release-artifacts">Release Artifacts</h2>
+
+<p>Each release includes:</p>
+
+<ol>
+  <li><strong><code class="language-plaintext highlighter-rouge">zotero-replication-checker-v[VERSION].xpi</code></strong> - Installable plugin file</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">update.json</code></strong> - Auto-update configuration file</li>
+</ol>
+
+<hr />
+
+<h2 id="version-naming">Version Naming</h2>
+
+<p><strong>Format:</strong> <code class="language-plaintext highlighter-rouge">v[MAJOR].[MINOR].[PATCH]</code></p>
+
+<p><strong>Examples:</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">v0.3.0</code> - Current release</li>
+  <li><code class="language-plaintext highlighter-rouge">v0.3.1</code> - Bug fix release</li>
+  <li><code class="language-plaintext highlighter-rouge">v0.4.0</code> - New features release</li>
+  <li><code class="language-plaintext highlighter-rouge">v1.0.0</code> - Major release</li>
+  <li><code class="language-plaintext highlighter-rouge">v1.0.0-beta.1</code> - Pre-release (marked as prerelease)</li>
+  <li><code class="language-plaintext highlighter-rouge">v1.0.0-alpha.1</code> - Early pre-release (marked as prerelease)</li>
+</ul>
+
+<p><strong>Pre-releases:</strong></p>
+<ul>
+  <li>Tags containing <code class="language-plaintext highlighter-rouge">alpha</code> or <code class="language-plaintext highlighter-rouge">beta</code> are automatically marked as pre-releases</li>
+  <li>Example: <code class="language-plaintext highlighter-rouge">v0.4.0-beta.1</code></li>
+</ul>
+
+<hr />
+
+<h2 id="release-checklist">Release Checklist</h2>
+
+<p>Before creating a release:</p>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Update <code class="language-plaintext highlighter-rouge">package.json</code> version</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Test the build locally with <code class="language-plaintext highlighter-rouge">npm run build</code></li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Write release notes in <code class="language-plaintext highlighter-rouge">docs/Release.md</code> (bullet points describing what changed)
+    <ul>
+      <li>The workflow reads this file for the GitHub Release body <strong>and</strong> automatically
+prepends the entry to <code class="language-plaintext highlighter-rouge">CHANGELOG.md</code>, then resets <code class="language-plaintext highlighter-rouge">docs/Release.md</code> for the next cycle</li>
+    </ul>
+  </li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Commit all changes</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Create and push git tag</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Verify release on GitHub</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Verify <code class="language-plaintext highlighter-rouge">CHANGELOG.md</code> was updated in <code class="language-plaintext highlighter-rouge">main</code> by the workflow commit</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Test downloading and installing the XPI</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Announce release (if applicable)</li>
+</ul>
+
+<hr />
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+
+<h3 id="build-fails-in-github-actions">Build fails in GitHub Actions</h3>
+
+<p><strong>Check:</strong></p>
+<ol>
+  <li>Does <code class="language-plaintext highlighter-rouge">npm run build</code> work locally?</li>
+  <li>Are all dependencies in <code class="language-plaintext highlighter-rouge">package.json</code>?</li>
+  <li>Check the Actions log for specific errors</li>
+</ol>
+
+<h3 id="release-not-created">Release not created</h3>
+
+<p><strong>Check:</strong></p>
+<ol>
+  <li>Did you push the tag? <code class="language-plaintext highlighter-rouge">git push origin v0.X.Y</code></li>
+  <li>Does the tag follow the <code class="language-plaintext highlighter-rouge">v*</code> pattern?</li>
+  <li>Check GitHub Actions permissions (Settings → Actions → General)</li>
+</ol>
+
+<h3 id="wrong-version-in-release">Wrong version in release</h3>
+
+<p><strong>Fix:</strong></p>
+<ol>
+  <li>Delete the tag: <code class="language-plaintext highlighter-rouge">git tag -d v0.X.Y &amp;&amp; git push origin :refs/tags/v0.X.Y</code></li>
+  <li>Update <code class="language-plaintext highlighter-rouge">package.json</code> version</li>
+  <li>Commit and create new tag</li>
+</ol>
+
+<hr />
+
+<h2 id="quick-reference">Quick Reference</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Local build</span>
+npm run build
+
+<span class="c"># Create release (full workflow)</span>
+<span class="c"># 1. Update version</span>
+vim package.json  <span class="c"># Change version to 0.4.0</span>
+
+<span class="c"># 2. Commit</span>
+git add package.json
+git commit <span class="nt">-m</span> <span class="s2">"Bump version to v0.4.0"</span>
+
+<span class="c"># 3. Tag and push</span>
+git tag v0.4.0
+git push origin main
+git push origin v0.4.0
+
+<span class="c"># Done! Check GitHub releases page</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="additional-resources">Additional Resources</h2>
+
+<ul>
+  <li><a href="https://docs.github.com/en/actions">GitHub Actions Documentation</a></li>
+  <li><a href="https://semver.org/">Semantic Versioning</a></li>
+  <li><a href="https://www.zotero.org/support/dev/zotero_7_for_developers">Zotero Plugin Development</a></li>
+</ul>
+
+
+        <!-- The documentation overview lists what the section contains, the
+             way a docs index should, rather than repeating any of it. -->
+        
+
+        <nav class="ssg-related" aria-label="Other pages on this site">
+          <div class="ssg-related-label">Keep reading</div>
+          <div class="ssg-related-links">
+            <a href="/flora-zotero/">Home</a><a href="/flora-zotero/documentation/">Documentation</a><a href="/flora-zotero/contributing/">Contributing</a>
+            <a href="https://github.com/forrtproject/flora-zotero/blob/main/.github/RELEASE_GUIDE.md">Edit this page</a>
+            <a href="https://github.com/forrtproject/flora-zotero/issues">Report an issue</a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+  
+
+  <!-- ═══ Footer bar ═══ -->
+  <footer class="footer-bar">
+    <span>FORRT &middot; Framework for Open and Reproducible Research Training</span>
+    <div>
+      <a href="/flora-zotero/documentation/">Documentation</a><a href="/flora-zotero/contributing/">Contributing</a><a href="/flora-zotero/release-guide/">Release Guide</a>
+      <a href="https://forrt.org/replication-hub/flora/" target="_blank" rel="noopener">FLoRA</a>
+      <a href="https://forrt.org/flora-replication-atlas/" target="_blank" rel="noopener">Replication Atlas</a>
+      <a href="https://github.com/forrtproject/flora-zotero" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:flora@forrt.org">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector(".topbar-hamburger");
+      var menu = document.getElementById("mobile-menu");
+      if (!toggle || !menu) return;
+      toggle.addEventListener("click", function () {
+        var open = menu.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    })();
+
+    // Side panels (docs nav, contents rail) are plain lists where they have a
+    // column to sit in, and collapse to a disclosure below that width. Driven
+    // here rather than in CSS: a closed <details> hides its content with
+    // content-visibility, which no display rule can override.
+    (function () {
+      var panels = document.querySelectorAll(".disclosure[data-collapse-below]");
+      Array.prototype.forEach.call(panels, function (box) {
+        var query = window.matchMedia(
+          "(max-width: " + (parseInt(box.dataset.collapseBelow, 10) - 1) + "px)"
+        );
+        var sync = function () {
+          box.open = !query.matches;
+        };
+        sync();
+        if (query.addEventListener) query.addEventListener("change", sync);
+      });
+    })();
+
+    (function () {
+      var article = document.querySelector(".ssg-article");
+      if (!article) return;
+      article.querySelectorAll("h2[id], h3[id]").forEach(function (h) {
+        var anchor = document.createElement("a");
+        anchor.href = "#" + h.id;
+        anchor.className = "heading-anchor";
+        anchor.setAttribute("aria-label", "Link to this section");
+        anchor.textContent = "#";
+        h.appendChild(anchor);
+      });
+    })();
+  </script>
+</body>
+</html>
