@@ -15,7 +15,7 @@
   <body>
     <header class="top">
       <div class="top-inner">
-        <a class="brand" href="../">
+        <a class="brand" href="./">
           <img src="../img/forrt-logo.svg" alt="" />
           <span><strong>FORRT ORE</strong> translations</span>
         </a>
@@ -43,7 +43,8 @@
           Each card shows one piece of text from the extension: the English original and a machine-made draft. Fix anything
           that is wrong or awkward, then press <strong>Approve</strong> (or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>&nbsp;+&nbsp;<kbd>Enter</kbd>).
           Drafts are sorted by how much attention they need: <strong>careful review</strong> first, then <strong>read it</strong>;
-          routine <strong>quick checks</strong> can be skimmed and approved together. Your work is saved in this browser as you go;
+          routine <strong>quick checks</strong> can be skimmed and approved together.
+          Simple labels such as “Close” are accepted automatically; you can still find and correct them under <strong>Show</strong>. Your work is saved in this browser as you go;
           press <strong>Send my review</strong> when you're ready. No GitHub account needed.
         </p>
         <p class="credit">Every contribution is acknowledged: reviewers are credited by name in ORE.</p>
@@ -124,6 +125,7 @@
             <option value="level1">Quick check — approve in bulk</option>
             <option value="stale">New or changed English</option>
             <option value="mine">My changes</option>
+            <option value="auto">Accepted automatically</option>
             <option value="reviewed">Already reviewed</option>
             <option value="all">Everything</option>
           </select>
@@ -131,7 +133,12 @@
         <label>Part <select id="area"><option value="">All parts</option></select></label>
         <label class="grow">Search <input id="search" type="search" placeholder="Find English or translated text" /></label>
       </section>
-      <p class="status review-only" hidden><span id="progress"></span> · <span id="count"></span></p>
+      <p class="status review-only" hidden><span id="progress"></span> · <span id="count"></span><span id="save-status"></span></p>
+      <div id="unsent" class="unsent" role="status" hidden>
+        <p id="unsent-text"></p>
+        <button type="button" class="btn btn-primary" id="unsent-retry">Try again</button>
+        <button type="button" class="btn btn-ghost" id="unsent-download">Download a copy</button>
+      </div>
 
       <div id="list" class="review-only" aria-live="polite" hidden></div>
     </main>
