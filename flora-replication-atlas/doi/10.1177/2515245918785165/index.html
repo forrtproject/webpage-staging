@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/flora-replication-atlas/icon_hub.webp" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#853953" />
+    <title>Many Labs 5: Registered Multisite… — a replication attempt</title>
+    <meta name="description" content="Mathur et al. (2020, Advances in Methods and Practices in…). A replication attempt of Risen &amp; Gilovich, indexed in the FLoRA Replication Atlas." />
+    <link rel="canonical" href="https://forrt.org/flora-replication-atlas/doi/10.1177/2515245918785165/" />
+
+    <!-- Vite prepends the configured base to root-relative HTML asset paths.
+         (CSS url() is left alone, so src/fonts.css carries the base itself.) -->
+    <link rel="preload" as="font" type="font/woff2" href="/flora-replication-atlas/fonts/domine-latin-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/flora-replication-atlas/fonts/sourcesans3-latin-normal.woff2" crossorigin />
+
+    <!-- Nothing paints until this cross-origin POST returns, so pay DNS and TLS up front. -->
+    <link rel="preconnect" href="https://rep-api.forrt.org" crossorigin />
+    <link rel="dns-prefetch" href="https://rep-api.forrt.org" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Many Labs 5: Registered Multisite… — a replication attempt" />
+    <meta property="og:description" content="Mathur et al. (2020, Advances in Methods and Practices in…). A replication attempt of Risen &amp; Gilovich, indexed in the FLoRA Replication Atlas." />
+    <meta property="og:url" content="https://forrt.org/flora-replication-atlas/doi/10.1177/2515245918785165/" />
+    <meta property="og:site_name" content="FLoRA Replication Atlas" />
+    <meta property="og:image" content="https://forrt.org/flora-replication-atlas/doi/10.1177/2515245918785165/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FLoRA Replication Atlas. Has this study been replicated?" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Many Labs 5: Registered Multisite… — a replication attempt" />
+    <meta name="twitter:description" content="Mathur et al. (2020, Advances in Methods and Practices in…). A replication attempt of Risen &amp; Gilovich, indexed in the FLoRA Replication Atlas." />
+    <meta name="twitter:image" content="https://forrt.org/flora-replication-atlas/doi/10.1177/2515245918785165/og.png" />
+    <meta name="twitter:image:alt" content="FLoRA Replication Atlas. Has this study been replicated?" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","@id":"https://forrt.org/flora-replication-atlas/doi/10.1177/2515245918785165/#article","mainEntityOfPage":"https://forrt.org/flora-replication-atlas/doi/10.1177/2515245918785165/","name":"Many Labs 5: Registered Multisite Replication of the Tempting-Fate Effects in Risen and Gilovich (2008)","headline":"Many Labs 5: Registered Multisite Replication of the Tempting-Fate Effects in Risen and Gilovich (2008)","author":[{"@type":"Person","givenName":"Maya B.","familyName":"Mathur","name":"Maya B. Mathur"},{"@type":"Person","givenName":"Diane-Jo","familyName":"Bart-Plange","name":"Diane-Jo Bart-Plange"},{"@type":"Person","givenName":"Balazs","familyName":"Aczel","name":"Balazs Aczel"},{"@type":"Person","givenName":"Michael H.","familyName":"Bernstein","name":"Michael H. Bernstein"},{"@type":"Person","givenName":"Antonia M.","familyName":"Ciunci","name":"Antonia M. Ciunci"},{"@type":"Person","givenName":"Charles R.","familyName":"Ebersole","name":"Charles R. Ebersole"},{"@type":"Person","givenName":"Filipe","familyName":"Falcão","name":"Filipe Falcão"},{"@type":"Person","givenName":"Kayla","familyName":"Ashbaugh","name":"Kayla Ashbaugh"},{"@type":"Person","givenName":"Rias A.","familyName":"Hilliard","name":"Rias A. Hilliard"},{"@type":"Person","givenName":"Alan","familyName":"Jern","name":"Alan Jern"},{"@type":"Person","givenName":"Danielle J.","familyName":"Kellier","name":"Danielle J. Kellier"},{"@type":"Person","givenName":"Grecia","familyName":"Kessinger","name":"Grecia Kessinger"},{"@type":"Person","givenName":"Vanessa S.","familyName":"Kolb","name":"Vanessa S. Kolb"},{"@type":"Person","givenName":"Marton","familyName":"Kovacs","name":"Marton Kovacs"},{"@type":"Person","givenName":"Caio Ambrosio","familyName":"Lage","name":"Caio Ambrosio Lage"},{"@type":"Person","givenName":"Eleanor V.","familyName":"Langford","name":"Eleanor V. Langford"},{"@type":"Person","givenName":"Samuel","familyName":"Lins","name":"Samuel Lins"},{"@type":"Person","givenName":"Dylan","familyName":"Manfredi","name":"Dylan Manfredi"},{"@type":"Person","givenName":"Venus","familyName":"Meyet","name":"Venus Meyet"},{"@type":"Person","givenName":"Don A.","familyName":"Moore","name":"Don A. Moore"},{"@type":"Person","givenName":"Gideon","familyName":"Nave","name":"Gideon Nave"},{"@type":"Person","givenName":"Christian","familyName":"Nunnally","name":"Christian Nunnally"},{"@type":"Person","givenName":"Anna","familyName":"Palinkas","name":"Anna Palinkas"},{"@type":"Person","givenName":"Kimberly P.","familyName":"Parks","name":"Kimberly P. Parks"},{"@type":"Person","givenName":"Sebastiaan","familyName":"Pessers","name":"Sebastiaan Pessers"},{"@type":"Person","givenName":"Tiago","familyName":"Ramos","name":"Tiago Ramos"},{"@type":"Person","givenName":"Kaylis Hase","familyName":"Rudy","name":"Kaylis Hase Rudy"},{"@type":"Person","givenName":"Janos","familyName":"Salamon","name":"Janos Salamon"},{"@type":"Person","givenName":"Rachel L.","familyName":"Shubella","name":"Rachel L. Shubella"},{"@type":"Person","givenName":"Rúben","familyName":"Silva","name":"Rúben Silva"},{"@type":"Person","givenName":"Sara","familyName":"Steegen","name":"Sara Steegen"},{"@type":"Person","givenName":"L. A. R.","familyName":"Stein","name":"L. A. R. Stein"},{"@type":"Person","givenName":"Barnabas","familyName":"Szaszi","name":"Barnabas Szaszi"},{"@type":"Person","givenName":"Peter","familyName":"Szecsi","name":"Peter Szecsi"},{"@type":"Person","givenName":"Francis","familyName":"Tuerlinckx","name":"Francis Tuerlinckx"},{"@type":"Person","givenName":"Wolf","familyName":"Vanpaemel","name":"Wolf Vanpaemel"},{"@type":"Person","givenName":"Maria","familyName":"Vlachou","name":"Maria Vlachou"},{"@type":"Person","givenName":"Bradford J.","familyName":"Wiggins","name":"Bradford J. Wiggins"},{"@type":"Person","givenName":"David","familyName":"Zealley","name":"David Zealley"},{"@type":"Person","givenName":"Mark","familyName":"Zrubka","name":"Mark Zrubka"},{"@type":"Person","givenName":"Michael C.","familyName":"Frank","name":"Michael C. Frank"}],"datePublished":"2020","isPartOf":{"@type":"Periodical","name":"Advances in Methods and Practices in Psychological Science"},"identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.1177/2515245918785165"},"url":"https://forrt.org/flora-replication-atlas/doi/10.1177/2515245918785165/","sameAs":"https://doi.org/10.1177/2515245918785165","description":"Mathur et al. (2020, Advances in Methods and Practices in…). A replication attempt of Risen & Gilovich, indexed in the FLoRA Replication Atlas.","keywords":["Mathur","Bart-Plange","Aczel","Bernstein","Ciunci","Ebersole","Falcão","Ashbaugh","Hilliard","Jern","Kellier","Kessinger","Kolb","Kovacs","Lage","Langford","Lins","Manfredi","Meyet","Moore","Nave","Nunnally","Palinkas","Parks","Pessers","Ramos","Rudy","Salamon","Shubella","Silva","Steegen","Stein","Szaszi","Szecsi","Tuerlinckx","Vanpaemel","Vlachou","Wiggins","Zealley","Zrubka","Frank","Advances in Methods and Practices in Psychological Science","2020","replication","reproducibility","open science"],"isBasedOn":{"@id":"https://forrt.org/flora-replication-atlas/#dataset"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FLoRA Replication Atlas","item":"https://forrt.org/flora-replication-atlas/"},{"@type":"ListItem","position":2,"name":"Studies","item":"https://forrt.org/flora-replication-atlas/browse/"},{"@type":"ListItem","position":3,"name":"Many Labs 5: Registered Multisite Replication of the Tempting-Fate Effects in Risen and Gilovich (2008)","item":"https://forrt.org/flora-replication-atlas/doi/10.1177/2515245918785165/"}]}]}
+    </script>
+    <script type="module" crossorigin src="/flora-replication-atlas/assets/index-DYaxOuc1.js"></script>
+    <link rel="stylesheet" crossorigin href="/flora-replication-atlas/assets/index-cIc3fyBO.css">
+    <meta property="article:author" content="Maya B. Mathur">
+  <meta property="article:author" content="Diane-Jo Bart-Plange">
+  <meta property="article:author" content="Balazs Aczel">
+  <meta property="article:author" content="Michael H. Bernstein">
+  <meta property="article:author" content="Antonia M. Ciunci">
+  <meta property="article:author" content="Charles R. Ebersole">
+  <meta property="article:author" content="Filipe Falcão">
+  <meta property="article:author" content="Kayla Ashbaugh">
+  <meta property="article:author" content="Rias A. Hilliard">
+  <meta property="article:author" content="Alan Jern">
+  <meta property="article:author" content="Danielle J. Kellier">
+  <meta property="article:author" content="Grecia Kessinger">
+  <meta property="article:author" content="Vanessa S. Kolb">
+  <meta property="article:author" content="Marton Kovacs">
+  <meta property="article:author" content="Caio Ambrosio Lage">
+  <meta property="article:author" content="Eleanor V. Langford">
+  <meta property="article:author" content="Samuel Lins">
+  <meta property="article:author" content="Dylan Manfredi">
+  <meta property="article:author" content="Venus Meyet">
+  <meta property="article:author" content="Don A. Moore">
+  <meta property="article:author" content="Gideon Nave">
+  <meta property="article:author" content="Christian Nunnally">
+  <meta property="article:author" content="Anna Palinkas">
+  <meta property="article:author" content="Kimberly P. Parks">
+  <meta property="article:author" content="Sebastiaan Pessers">
+  <meta property="article:author" content="Tiago Ramos">
+  <meta property="article:author" content="Kaylis Hase Rudy">
+  <meta property="article:author" content="Janos Salamon">
+  <meta property="article:author" content="Rachel L. Shubella">
+  <meta property="article:author" content="Rúben Silva">
+  <meta property="article:author" content="Sara Steegen">
+  <meta property="article:author" content="L. A. R. Stein">
+  <meta property="article:author" content="Barnabas Szaszi">
+  <meta property="article:author" content="Peter Szecsi">
+  <meta property="article:author" content="Francis Tuerlinckx">
+  <meta property="article:author" content="Wolf Vanpaemel">
+  <meta property="article:author" content="Maria Vlachou">
+  <meta property="article:author" content="Bradford J. Wiggins">
+  <meta property="article:author" content="David Zealley">
+  <meta property="article:author" content="Mark Zrubka">
+  <meta property="article:author" content="Michael C. Frank">
+</head>
+  <body>
+    <div id="root">
+      <!--ssg-start-->
+      <main class="ssg">
+        <p class="ssg-meta"><a href="https://forrt.org/flora-replication-atlas/">FLoRA Replication Atlas</a> &rsaquo; <a href="https://forrt.org/flora-replication-atlas/browse/">Browse</a></p>
+        <h1>Many Labs 5: Registered Multisite Replication of the Tempting-Fate Effects in Risen and Gilovich (2008)</h1>
+        <p class="ssg-meta">Maya B. Mathur, Diane-Jo Bart-Plange, Balazs Aczel, Michael H. Bernstein, Antonia M. Ciunci, Charles R. Ebersole, Filipe Falcão, Kayla Ashbaugh, Rias A. Hilliard, Alan Jern, Danielle J. Kellier, Grecia Kessinger, Vanessa S. Kolb, Marton Kovacs, Caio Ambrosio Lage, Eleanor V. Langford, Samuel Lins, Dylan Manfredi, Venus Meyet, Don A. Moore, Gideon Nave, Christian Nunnally, Anna Palinkas, Kimberly P. Parks, Sebastiaan Pessers, Tiago Ramos, Kaylis Hase Rudy, Janos Salamon, Rachel L. Shubella, Rúben Silva, Sara Steegen, L. A. R. Stein, Barnabas Szaszi, Peter Szecsi, Francis Tuerlinckx, Wolf Vanpaemel, Maria Vlachou, Bradford J. Wiggins, David Zealley, Mark Zrubka, Michael C. Frank</p>
+        <p class="ssg-meta">Advances in Methods and Practices in Psychological Science, 2020. DOI <a href="https://doi.org/10.1177/2515245918785165">10.1177/2515245918785165</a></p>
+
+        <h2>Has this study been replicated?</h2>
+        <p>This paper is itself a replication attempt. The study it set out to replicate is listed below.</p>
+        
+        
+        <h3>Study replicated</h3>
+        <ul>
+        <li><strong><a href="https://forrt.org/flora-replication-atlas/doi/10.1037/0022-3514.95.2.293/">Why people are reluctant to tempt fate</a></strong>, Risen &amp; Gilovich (2008). Journal of Personality and Social Psychology. <a href="https://doi.org/10.1037/0022-3514.95.2.293">View paper</a></li>
+        </ul>
+        
+
+        <h2>Cite this record</h2>
+        <p class="ssg-cite">Mathur, M. B., Bart-Plange, D.-J., Aczel, B., Bernstein, M. H., Ciunci, A. M., Ebersole, C. R., Falcão, F., Ashbaugh, K., Hilliard, R. A., Jern, A., Kellier, D. J., Kessinger, G., Kolb, V. S., Kovacs, M., Lage, C. A., Langford, E. V., Lins, S., Manfredi, D., Meyet, V., et al. (2020). Many Labs 5: Registered Multisite Replication of the Tempting-Fate Effects in Risen and Gilovich (2008). Advances in Methods and Practices in Psychological Science, 3(3), 394–404. https://doi.org/10.1177/2515245918785165</p>
+
+        <h2>Other studies in the atlas</h2>
+        <ul class="ssg-related">
+        <li><a href="https://forrt.org/flora-replication-atlas/doi/10.1177/25152459241267902/">Registered Replication Report: A Large Multilab Cross-Cultural Conceptual Replication of…</a></li>
+        <li><a href="https://forrt.org/flora-replication-atlas/doi/10.1177/2515245920917931/">Many Labs 5: Registered Replication of Vohs and Schooler (2008), Experiment 1</a></li>
+        <li><a href="https://forrt.org/flora-replication-atlas/doi/10.1177/2515245919881152/">Reexamining the Effect of Gustatory Disgust on Moral Judgment: A Multilab Direct…</a></li>
+        <li><a href="https://forrt.org/flora-replication-atlas/doi/10.1177/25152459251328334/">Registered Replication Report: Study 3 From Trafimow and Hughes (2012)</a></li>
+        <li><a href="https://forrt.org/flora-replication-atlas/doi/10.1177/2515245919885609/">Many Labs 5: Registered Replication of Payne, Burkley, and Stokes (2008), Study 4</a></li>
+        <li><a href="https://forrt.org/flora-replication-atlas/doi/10.1177/25152459251401177/">Effects of Psychological Distance on Mental Abstraction: A Registered Report of Four…</a></li>
+        </ul>
+        <p><a href="https://forrt.org/flora-replication-atlas/browse/outcome/failed/">Failed replications</a> &middot;
+        <a href="https://forrt.org/flora-replication-atlas/browse/outcome/successful/">Successful replications</a> &middot;
+        <a href="https://forrt.org/flora-replication-atlas/browse/">All browse pages</a></p>
+      </main>
+      <!--ssg-end-->
+    </div>
+    <!-- GitHub Pages SPA redirect restore -->
+    <script>
+      (function () {
+        var redirect = sessionStorage.redirect;
+        delete sessionStorage.redirect;
+        if (redirect && redirect !== location.href) {
+          history.replaceState(null, "", redirect);
+        }
+      })();
+      // Handle 404.html redirect query format: /?/doi/10.xxx
+      (function () {
+        var l = window.location;
+        if (l.search[1] === "/") {
+          var decoded = l.search
+            .slice(1)
+            .split("&")
+            .map(function (s) {
+              return s.replace(/~and~/g, "&");
+            })
+            .join("?");
+          var path = decoded.split("?")[0];
+          var query = decoded.split("?")[1] || "";
+          history.replaceState(
+            null,
+            "",
+            l.pathname.slice(0, -1) +
+              path +
+              (query ? "?" + query : "") +
+              l.hash,
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>
